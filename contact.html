@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Samir Rai — developer of BudgetPlanner. Reach out via the contact form, email, GitHub, or LinkedIn.">
+    <title>Contact — BudgetPlanner</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1117'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='%2322d3a5'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Raleway:wght@700;800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@700,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── CONTACT PAGE EXTRAS ── */
+
+        /* Hero */
+        .contact-hero { text-align:center; margin-bottom:44px; animation:up .4s ease; }
+        .contact-avatar {
+            width:88px; height:88px; border-radius:50%;
+            background:linear-gradient(135deg,var(--accent) 0%,#8b5cf6 100%);
+            display:flex; align-items:center; justify-content:center;
+            font-size:28px; font-weight:800; color:#0f1117;
+            margin:0 auto 16px;
+            box-shadow:0 0 40px rgba(34,211,165,0.3);
+            font-family:var(--font-head);
+        }
+
+        /* Status badge */
+        .status-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(34,211,165,0.1); border:1px solid rgba(34,211,165,0.3);
+            color:var(--accent); font-size:12px; font-weight:700;
+            letter-spacing:.06em; text-transform:uppercase;
+            padding:5px 14px; border-radius:100px; margin-bottom:12px;
+        }
+        .status-dot {
+            width:7px; height:7px; border-radius:50%; background:var(--accent);
+            animation:pulse-dot 2s ease infinite;
+        }
+        @keyframes pulse-dot {
+            0%,100%{opacity:1;transform:scale(1);}
+            50%{opacity:.5;transform:scale(1.4);}
+        }
+
+        /* Main grid */
+        .contact-layout {
+            display:grid;
+            grid-template-columns:360px 1fr;
+            gap:20px;
+            animation:up .45s ease;
+        }
+
+        /* Left column */
+        .contact-left { display:flex; flex-direction:column; gap:16px; }
+
+        /* Profile card */
+        .c-card {
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:var(--radius); padding:24px;
+            transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease);
+        }
+        .c-card:hover {
+            transform:translateY(-4px);
+            box-shadow:0 12px 32px rgba(34,211,165,.08);
+            border-color:rgba(34,211,165,.2);
+        }
+        .profile-top { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+        .profile-mini-avatar {
+            width:52px; height:52px; border-radius:50%; flex-shrink:0;
+            background:linear-gradient(135deg,var(--accent),#8b5cf6);
+            display:flex; align-items:center; justify-content:center;
+            font-size:16px; font-weight:800; color:#0f1117;
+            font-family:var(--font-head);
+        }
+        .profile-name { font-family:var(--font-head); font-size:18px; font-weight:800; }
+        .profile-role { font-size:12px; color:var(--muted); margin-top:2px; }
+        .profile-bio { font-size:13px; color:var(--muted); line-height:1.75; }
+
+        /* Stat rows */
+        .stat-list { display:flex; flex-direction:column; gap:11px; }
+        .stat-row { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--muted); }
+        .stat-icon { font-size:16px; width:24px; text-align:center; flex-shrink:0; }
+        .stat-row strong { color:var(--text); }
+
+        /* cinfo items */
+        .cinfo-list { display:flex; flex-direction:column; gap:14px; }
+        .cinfo-item { display:flex; align-items:flex-start; gap:13px; }
+        .cinfo-icon {
+            width:36px; height:36px; border-radius:var(--radius-sm); flex-shrink:0;
+            background:rgba(34,211,165,0.1); border:1px solid rgba(34,211,165,0.2);
+            display:flex; align-items:center; justify-content:center; font-size:15px;
+            transition:background var(--ease),border-color var(--ease);
+        }
+        .cinfo-item:hover .cinfo-icon { background:rgba(34,211,165,0.18); border-color:rgba(34,211,165,0.4); }
+        .cinfo-label { font-size:10px; color:var(--muted); font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:2px; }
+        .cinfo-val { font-size:13px; color:var(--text); }
+        .cinfo-val a { color:var(--accent); text-decoration:none; transition:opacity var(--ease); }
+        .cinfo-val a:hover { opacity:.75; }
+
+        /* Quick links */
+        .quicklink-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .quicklink-btn {
+            display:flex; align-items:center; gap:8px;
+            background:var(--surface-2); border:1px solid var(--border);
+            border-radius:var(--radius-sm); padding:10px 12px;
+            font-size:12px; font-weight:600; color:var(--muted);
+            cursor:pointer; text-decoration:none;
+            transition:all var(--ease);
+        }
+        .quicklink-btn:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+        .quicklink-btn .ql-icon { font-size:16px; }
+
+        /* Availability card */
+        .avail-card {
+            background:rgba(34,211,165,0.06);
+            border:1px solid rgba(34,211,165,0.25);
+            border-radius:var(--radius); padding:20px 22px;
+        }
+        .avail-title { font-family:var(--font-head); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+        .avail-row { display:flex; align-items:center; justify-content:space-between; font-size:13px; color:var(--muted); padding:7px 0; border-bottom:1px solid rgba(34,211,165,0.1); }
+        .avail-row:last-child { border-bottom:none; padding-bottom:0; }
+        .avail-val { font-weight:600; color:var(--text); }
+        .avail-val.green  { color:var(--accent); }
+        .avail-val.orange { color:#f97316; }
+
+        /* Right column */
+        .contact-right { display:flex; flex-direction:column; gap:16px; }
+
+        /* Form card */
+        .form-full-card {
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:var(--radius); padding:28px;
+            transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease);
+        }
+        .form-full-card:hover {
+            transform:translateY(-4px);
+            box-shadow:0 12px 32px rgba(34,211,165,.08);
+            border-color:rgba(34,211,165,.2);
+        }
+        .form-section-title { font-family:var(--font-head); font-size:20px; font-weight:800; margin-bottom:6px; }
+        .form-section-sub { font-size:13px; color:var(--muted); margin-bottom:22px; line-height:1.6; }
+
+        /* Topic selector */
+        .topic-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:22px; }
+        .topic-btn {
+            background:var(--surface-2); border:2px solid var(--border);
+            border-radius:var(--radius-sm); padding:10px 10px 9px;
+            font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+            color:var(--muted); cursor:pointer; text-align:center;
+            transition:all var(--ease);
+        }
+        .topic-btn:hover { border-color:rgba(34,211,165,.4); color:var(--accent); }
+        .topic-btn.selected { border-color:var(--accent); background:rgba(34,211,165,.08); color:var(--accent); }
+        .topic-btn .tb-icon { display:block; font-size:20px; margin-bottom:5px; }
+
+        /* Field pairs */
+        .field-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+
+        /* CF fields */
+        .cf-field { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+        .cf-field:last-child { margin-bottom:0; }
+        .cf-field label { font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+        .cf-field input,
+        .cf-field textarea {
+            background:var(--surface-2); border:1px solid var(--border);
+            color:var(--text); padding:10px 14px;
+            border-radius:var(--radius-sm); font-size:14px;
+            font-family:var(--font-body); transition:border-color var(--ease);
+            width:100%;
+        }
+        .cf-field input:focus,
+        .cf-field textarea:focus { outline:none; border-color:var(--accent); }
+        .cf-field input::placeholder,
+        .cf-field textarea::placeholder { color:var(--muted); }
+        .cf-field textarea { resize:vertical; min-height:130px; }
+        .cf-footer { display:flex; justify-content:flex-end; margin-top:4px; }
+        .char-count { font-size:11px; color:var(--muted); }
+        .char-count.warn { color:#f97316; }
+        .char-count.over { color:var(--debt); }
+
+        /* Priority */
+        .priority-row { display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+        .priority-label { font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+        .priority-opts { display:flex; gap:6px; }
+        .priority-opt { display:none; }
+        .priority-opt + label {
+            background:var(--surface-2); border:1px solid var(--border);
+            border-radius:100px; padding:4px 14px; font-size:11px; font-weight:600;
+            color:var(--muted); cursor:pointer; transition:all var(--ease);
+        }
+        .priority-opt:checked + label { border-color:var(--accent); color:var(--accent); background:rgba(34,211,165,.08); }
+
+        /* Send row */
+        .send-row { display:flex; align-items:center; gap:14px; }
+        .btn-send {
+            background:var(--accent); color:#0f1117;
+            border:none; border-radius:var(--radius-sm);
+            padding:12px 28px; font-size:14px; font-weight:700;
+            font-family:var(--font-body); cursor:pointer;
+            transition:all var(--ease); display:flex; align-items:center; gap:8px;
+            white-space:nowrap;
+        }
+        .btn-send:hover { background:#1bbf94; transform:translateY(-2px); box-shadow:0 8px 20px rgba(34,211,165,.25); }
+        .btn-send:disabled { opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
+        .send-note { font-size:11px; color:var(--muted); line-height:1.6; }
+
+        /* Error */
+        .form-err-contact {
+            background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.35);
+            color:#fca5a5; font-size:13px; padding:10px 14px;
+            border-radius:var(--radius-sm); margin-bottom:14px; display:none;
+        }
+
+        /* Success */
+        .send-success {
+            display:none;
+            text-align:center; padding:10px 0;
+            animation:up .3s ease;
+        }
+        .send-success-icon { font-size:48px; margin-bottom:12px; }
+        .send-success-check {
+            width:68px; height:68px; border-radius:50%;
+            background:rgba(34,211,165,.15); border:2px solid rgba(34,211,165,.4);
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 16px; font-size:28px; color:var(--accent);
+        }
+        .send-success h4 { font-family:var(--font-head); font-size:22px; font-weight:800; color:var(--accent); margin-bottom:8px; }
+        .send-success p { font-size:14px; color:var(--muted); line-height:1.7; max-width:460px; margin:0 auto 20px; }
+        .send-meta { display:inline-flex; flex-direction:column; gap:6px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 20px; margin-bottom:20px; text-align:left; }
+        .send-meta-row { font-size:13px; color:var(--muted); }
+        .send-meta-row strong { color:var(--text); }
+
+        /* FAQ */
+        .faq-card {
+            background:var(--surface); border:1px solid var(--border);
+            border-radius:var(--radius); padding:24px;
+            transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease);
+        }
+        .faq-card:hover {
+            transform:translateY(-4px);
+            box-shadow:0 12px 32px rgba(34,211,165,.08);
+            border-color:rgba(34,211,165,.2);
+        }
+        .faq-item { border-bottom:1px solid var(--border); }
+        .faq-item:last-child { border-bottom:none; }
+        .faq-q {
+            width:100%; background:none; border:none; padding:14px 0;
+            display:flex; align-items:center; justify-content:space-between;
+            font-size:13px; font-weight:600; color:var(--text);
+            cursor:pointer; text-align:left; font-family:var(--font-body);
+            transition:color var(--ease);
+        }
+        .faq-q:hover { color:var(--accent); }
+        .faq-chevron { font-size:13px; color:var(--muted); transition:transform var(--ease); flex-shrink:0; margin-left:12px; }
+        .faq-item.open .faq-q { color:var(--accent); }
+        .faq-item.open .faq-chevron { transform:rotate(180deg); color:var(--accent); }
+        .faq-a { display:none; padding:0 0 14px; font-size:13px; color:var(--muted); line-height:1.75; }
+        .faq-item.open .faq-a { display:block; }
+
+        /* Responsive */
+        @media (max-width:980px) {
+            .contact-layout { grid-template-columns:1fr; }
+            .contact-left { order:2; }
+            .contact-right { order:1; }
+        }
+        @media (max-width:600px) {
+            .field-row { grid-template-columns:1fr; }
+            .topic-grid { grid-template-columns:repeat(2,1fr); }
+            .quicklink-grid { grid-template-columns:1fr 1fr; }
+            .send-row { flex-direction:column; align-items:stretch; }
+            .btn-send { justify-content:center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header id="publicHeader">
+    <div class="header-inner">
+        <div class="header-left">
+            <span class="logo-icon">◈</span>
+            <div>
+                <h1>Budget<span>Planner</span></h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <nav class="header-nav" aria-label="Main navigation">
+                <button class="nav-link" onclick="window.location.href='index.html'">Home</button>
+                <button class="nav-link" onclick="window.location.href='about.html'">About</button>
+                <button class="nav-link active" aria-current="page">Contact</button>
+                <button class="nav-link" onclick="window.location.href='font.html'">Font</button>
+            </nav>
+            <button class="btn-icon-hdr" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme" aria-label="Toggle colour theme">☀</button>
+        </div>
+    </div>
+</header>
+
+<!-- ── CONTACT PAGE ── -->
+<div class="extra-page" style="display:block">
+<div class="extra-inner">
+
+    <!-- HERO -->
+    <div class="contact-hero">
+        <div class="contact-avatar" aria-hidden="true">SR</div>
+        <div class="status-badge"><span class="status-dot" aria-hidden="true"></span>Open to Opportunities</div>
+        <h2 class="about-name">Get In Touch</h2>
+        <p class="about-tagline" style="max-width:520px;margin:0 auto">Have a question about BudgetPlanner, want to collaborate, or just want to say hi? Fill out the form or reach out directly — I read every message.</p>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="contact-layout">
+
+        <!-- ══ LEFT COLUMN ══ -->
+        <div class="contact-left">
+
+            <!-- Profile -->
+            <div class="c-card">
+                <div class="acard-label">About Me</div>
+                <div class="profile-top">
+                    <div class="profile-mini-avatar" aria-hidden="true">SR</div>
+                    <div>
+                        <div class="profile-name">Samir Rai</div>
+                        <div class="profile-role">CS Student · Full-Stack Developer</div>
+                    </div>
+                </div>
+                <p class="profile-bio">Hi! I'm a computer science student from Kathmandu, Nepal. I built BudgetPlanner as a personal project to solve a real problem — tracking finances privately, without sending your data to any server. I'm always open to feedback, bug reports, or collaboration ideas.</p>
+                <div class="stat-list" style="margin-top:18px">
+                    <div class="stat-row"><span class="stat-icon">🎓</span><span>Computer Science · Bachelor's Degree</span></div>
+                    <div class="stat-row"><span class="stat-icon">🌏</span><span>Kathmandu, Nepal <span style="color:var(--muted);font-size:11px">(UTC +5:45)</span></span></div>
+                    <div class="stat-row"><span class="stat-icon">🛠</span><span>3+ personal projects shipped</span></div>
+                    <div class="stat-row"><span class="stat-icon">🚀</span><span>Open to internships &amp; freelance work</span></div>
+                    <div class="stat-row"><span class="stat-icon">💬</span><span>Replies within <strong>24–48 hours</strong></span></div>
+                </div>
+            </div>
+
+            <!-- Direct Contact -->
+            <div class="c-card">
+                <div class="acard-label">Direct Contact</div>
+                <div class="cinfo-list">
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon" aria-hidden="true">✉</div>
+                        <div>
+                            <div class="cinfo-label">Email</div>
+                            <div class="cinfo-val"><a href="mailto:samirrai@example.com">samirrai@example.com</a></div>
+                        </div>
+                    </div>
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon" aria-hidden="true">🐙</div>
+                        <div>
+                            <div class="cinfo-label">GitHub</div>
+                            <div class="cinfo-val"><a href="https://github.com/samirrai" target="_blank" rel="noopener noreferrer">github.com/samirrai</a></div>
+                        </div>
+                    </div>
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon" aria-hidden="true">💼</div>
+                        <div>
+                            <div class="cinfo-label">LinkedIn</div>
+                            <div class="cinfo-val"><a href="https://linkedin.com/in/samirrai" target="_blank" rel="noopener noreferrer">linkedin.com/in/samirrai</a></div>
+                        </div>
+                    </div>
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon" aria-hidden="true">📱</div>
+                        <div>
+                            <div class="cinfo-label">WhatsApp / Phone</div>
+                            <div class="cinfo-val">+977 98-0000-0000</div>
+                        </div>
+                    </div>
+                    <div class="cinfo-item">
+                        <div class="cinfo-icon" aria-hidden="true">📍</div>
+                        <div>
+                            <div class="cinfo-label">Location</div>
+                            <div class="cinfo-val">Kathmandu, Nepal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="c-card">
+                <div class="acard-label">Quick Links</div>
+                <div class="quicklink-grid">
+                    <a class="quicklink-btn" href="index.html"><span class="ql-icon">🏠</span>Go to App</a>
+                    <a class="quicklink-btn" href="about.html"><span class="ql-icon">👤</span>About Me</a>
+                    <a class="quicklink-btn" href="https://github.com/samirrai" target="_blank" rel="noopener"><span class="ql-icon">🐙</span>GitHub</a>
+                    <a class="quicklink-btn" href="https://linkedin.com/in/samirrai" target="_blank" rel="noopener"><span class="ql-icon">💼</span>LinkedIn</a>
+                </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="avail-card">
+                <div class="avail-title">◈ Availability</div>
+                <div class="avail-row"><span>Response time</span><span class="avail-val green">24–48 hours</span></div>
+                <div class="avail-row"><span>Freelance projects</span><span class="avail-val green">Open</span></div>
+                <div class="avail-row"><span>Internship / Part-time</span><span class="avail-val green">Open</span></div>
+                <div class="avail-row"><span>Full-time employment</span><span class="avail-val orange">After graduation</span></div>
+                <div class="avail-row"><span>Open-source collab</span><span class="avail-val green">Always welcome</span></div>
+            </div>
+
+        </div><!-- end left -->
+
+        <!-- ══ RIGHT COLUMN ══ -->
+        <div class="contact-right">
+
+            <!-- Contact Form -->
+            <div class="form-full-card">
+                <div class="form-section-title" id="formTitle">Send a Message</div>
+                <p class="form-section-sub" id="formSub">Pick a topic, fill in the form, and hit Send. No account needed — I'll reply directly to your email.</p>
+
+                <!-- Topic Selector -->
+                <div class="topic-grid" id="topicGrid" role="group" aria-label="Message topic">
+                    <button class="topic-btn selected" data-topic="General"          onclick="selectTopic(this)"><span class="tb-icon">💬</span>General</button>
+                    <button class="topic-btn"           data-topic="Bug Report"       onclick="selectTopic(this)"><span class="tb-icon">🐛</span>Bug Report</button>
+                    <button class="topic-btn"           data-topic="Feature Request"  onclick="selectTopic(this)"><span class="tb-icon">💡</span>Feature</button>
+                    <button class="topic-btn"           data-topic="Collaboration"    onclick="selectTopic(this)"><span class="tb-icon">🤝</span>Collab</button>
+                    <button class="topic-btn"           data-topic="Feedback"         onclick="selectTopic(this)"><span class="tb-icon">⭐</span>Feedback</button>
+                    <button class="topic-btn"           data-topic="Other"            onclick="selectTopic(this)"><span class="tb-icon">📋</span>Other</button>
+                </div>
+
+                <!-- Form body -->
+                <div id="contactFormBody">
+                    <div class="field-row">
+                        <div class="cf-field">
+                            <label for="cName">Your Name <span style="color:var(--debt)">*</span></label>
+                            <input type="text" id="cName" placeholder="e.g. Jane Smith" maxlength="80" autocomplete="name" required>
+                        </div>
+                        <div class="cf-field">
+                            <label for="cEmail">Your Email <span style="color:var(--debt)">*</span></label>
+                            <input type="email" id="cEmail" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="cf-field">
+                        <label for="cSubject">Subject <span style="color:var(--debt)">*</span></label>
+                        <input type="text" id="cSubject" placeholder="Brief description…" maxlength="120" required>
+                    </div>
+
+                    <div class="cf-field">
+                        <label for="cMessage">Message <span style="color:var(--debt)">*</span></label>
+                        <textarea id="cMessage" rows="7" placeholder="Tell me everything — the more detail, the better I can help you…" maxlength="2000" oninput="updateCharCount(this)" required></textarea>
+                        <div class="cf-footer">
+                            <span class="char-count" id="charCount">0 / 2000</span>
+                        </div>
+                    </div>
+
+                    <div class="priority-row">
+                        <span class="priority-label">Priority</span>
+                        <div class="priority-opts">
+                            <input class="priority-opt" type="radio" name="priority" id="pLow"    value="Low" checked>
+                            <label for="pLow">Low</label>
+                            <input class="priority-opt" type="radio" name="priority" id="pNormal" value="Normal">
+                            <label for="pNormal">Normal</label>
+                            <input class="priority-opt" type="radio" name="priority" id="pHigh"   value="High">
+                            <label for="pHigh">High</label>
+                        </div>
+                    </div>
+
+                    <div class="form-err-contact" id="contactErr" role="alert"></div>
+
+                    <div class="send-row">
+                        <button class="btn-send" id="sendBtn" onclick="sendContact()">
+                            <span aria-hidden="true">✉</span> Send Message
+                        </button>
+                        <p class="send-note">No data is transmitted to any server.<br>Your reply will arrive at the email you provide.</p>
+                    </div>
+                </div><!-- end form body -->
+
+                <!-- Success State -->
+                <div class="send-success" id="contactSent" role="status" aria-live="polite">
+                    <div class="send-success-check" aria-hidden="true">✓</div>
+                    <h4>Message Sent!</h4>
+                    <p id="successMsg">Thanks for reaching out. Samir will reply within 24–48 hours.</p>
+                    <div class="send-meta" id="sendMeta"></div>
+                    <button class="btn-add" onclick="resetForm()" style="display:inline-block;width:auto;padding:10px 24px">← Send Another Message</button>
+                </div>
+
+            </div><!-- end form card -->
+
+            <!-- FAQ -->
+            <div class="faq-card">
+                <div class="acard-label">Frequently Asked Questions</div>
+                <div id="faqList">
+
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+                            Is BudgetPlanner free to use?
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="faq-a">Yes — completely free, forever. No premium tier, no subscription, no ads. There is no account system beyond the local username and password you create in-app. Your financial data never leaves your device.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+                            I found a bug. How should I report it?
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="faq-a">Select "Bug Report" above and describe what you were doing, what you expected, and what actually happened. Including your browser (e.g. Chrome 124, Safari 17) is very helpful. You can also open an issue directly on GitHub.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+                            Can I contribute to the project?
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="faq-a">Absolutely. The project is plain HTML, CSS, and JavaScript — no build step needed. Fork the repo on GitHub, make your changes, and open a pull request. Or reach out via the Collaboration topic in the form and we can discuss what you'd like to add.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+                            My data disappeared after clearing my browser. Can I recover it?
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="faq-a">Unfortunately no — BudgetPlanner stores everything in localStorage, which is permanently erased when you clear browser data. There is no server-side backup. This is exactly why the Export (CSV / JSON) buttons exist. Export your data regularly: it is the single most important habit when using the app.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+                            Are you available for freelance or contract work?
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="faq-a">Yes — I'm open to freelance and part-time work while completing my degree. I specialise in frontend development (HTML, CSS, JavaScript, React) and am comfortable integrating REST APIs and lightweight backend systems. Reach out via the Collaboration topic or LinkedIn.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+                            How long does it take to get a reply?
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="faq-a">I aim to reply within 24–48 hours on weekdays. High-priority messages get same-day attention when possible. Collaboration and job-related enquiries get priority. If you haven't heard back after 3 days please send a follow-up — messages occasionally slip through.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+                            Will BudgetPlanner ever get cloud sync or mobile apps?
+                            <span class="faq-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="faq-a">It's on the roadmap as a long-term goal. The priority-first principles of the app — privacy by default, no server, no tracking — make cloud sync a careful design problem. A native PWA (installable on mobile) is the more likely near-term step. Feature requests and votes help prioritise the roadmap, so please do send them in!</div>
+                    </div>
+
+                </div><!-- end faqList -->
+            </div><!-- end faq card -->
+
+        </div><!-- end right column -->
+
+    </div><!-- end contact-layout -->
+
+</div><!-- end extra-inner -->
+<footer>
+    <p class="footer-text">BudgetPlanner · Data saved locally in your browser</p>
+</footer>
+</div><!-- end extra-page -->
+
+<script>
+/* ── THEME ── */
+(function(){
+    const theme = localStorage.getItem("bp_theme") || "dark";
+    if (theme === "light") document.body.classList.add("light-mode");
+    const tb = document.getElementById("themeToggle");
+    if (tb) tb.textContent = theme === "dark" ? "☀" : "☾";
+})();
+
+function toggleTheme() {
+    const cur  = localStorage.getItem("bp_theme") || "dark";
+    const next = cur === "dark" ? "light" : "dark";
+    localStorage.setItem("bp_theme", next);
+    document.body.classList.toggle("light-mode", next === "light");
+    const tb = document.getElementById("themeToggle");
+    if (tb) tb.textContent = next === "dark" ? "☀" : "☾";
+}
+
+/* ── FONT PERSISTENCE ── */
+(function(){
+    const FONTS = [
+        { head:"'Syne', sans-serif",             body:"'DM Sans', sans-serif" },
+        { head:"'Space Grotesk', sans-serif",    body:"'Inter', sans-serif" },
+        { head:"'Raleway', sans-serif",          body:"'Outfit', sans-serif" },
+        { head:"'Geist Mono', monospace",        body:"'Geist', sans-serif" },
+        { head:"'Clash Display', sans-serif",    body:"'Plus Jakarta Sans', sans-serif" },
+        { head:"'Quicksand', sans-serif",        body:"'Nunito', sans-serif" },
+    ];
+    const idx = Math.min(parseInt(localStorage.getItem("bp_font") || "0"), FONTS.length - 1);
+    const f   = FONTS[idx];
+    document.documentElement.style.setProperty("--font-head", f.head);
+    document.documentElement.style.setProperty("--font-body", f.body);
+    document.body.style.fontFamily = f.body;
+})();
+
+/* ── TOPIC SELECTOR ── */
+let selectedTopic = "General";
+
+function selectTopic(btn) {
+    document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    selectedTopic = btn.dataset.topic;
+    // Auto-fill subject if not yet typed by user
+    const subj = document.getElementById("cSubject");
+    if (!subj.value || subj.dataset.autofilled === "true") {
+        subj.value = (selectedTopic === "General" || selectedTopic === "Other") ? "" : selectedTopic + " — BudgetPlanner";
+        subj.dataset.autofilled = "true";
+    }
+}
+
+/* ── CHAR COUNTER ── */
+function updateCharCount(el) {
+    const len  = el.value.length;
+    const max  = parseInt(el.getAttribute("maxlength"), 10);
+    const span = document.getElementById("charCount");
+    span.textContent = len + " / " + max;
+    span.className   = "char-count" + (len >= max ? " over" : len > max * 0.85 ? " warn" : "");
+}
+
+/* ── HELPERS ── */
+function escHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function showContactErr(msg) {
+    const el = document.getElementById("contactErr");
+    el.textContent = msg;
+    el.style.display = "block";
+    el.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    setTimeout(() => { el.style.display = "none"; }, 5500);
+}
+
+/* ── SEND CONTACT ── */
+function sendContact() {
+    const name     = document.getElementById("cName").value.trim();
+    const email    = document.getElementById("cEmail").value.trim();
+    const subject  = document.getElementById("cSubject").value.trim();
+    const message  = document.getElementById("cMessage").value.trim();
+    const priority = document.querySelector('input[name="priority"]:checked')?.value || "Normal";
+
+    document.getElementById("contactErr").style.display = "none";
+
+    /* Validation */
+    if (!name && !email && !message) {
+        showContactErr("Please fill in your name, email, and message — all three are required.");
+        return;
+    }
+    if (!name) {
+        showContactErr("Please enter your name so Samir knows who you are.");
+        return;
+    }
+    if (!email) {
+        showContactErr("Please enter your email address so Samir can reply to you.");
+        return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showContactErr("That email address doesn't look right — please double-check it.");
+        return;
+    }
+    if (!message) {
+        showContactErr("Please write your message before sending.");
+        return;
+    }
+    if (message.length < 10) {
+        showContactErr("Your message is too short. Please write at least a sentence so Samir can understand what you need.");
+        return;
+    }
+
+    /* Loading state */
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    btn.innerHTML = "<span>⏳</span> Sending…";
+
+    /* Simulate async send */
+    setTimeout(() => {
+        /* Build success metadata */
+        const now  = new Date();
+        const meta = document.getElementById("sendMeta");
+        meta.innerHTML = `
+            <div class="send-meta-row">Topic: <strong>${escHtml(selectedTopic)}</strong></div>
+            <div class="send-meta-row">Priority: <strong>${escHtml(priority)}</strong></div>
+            <div class="send-meta-row">Reply to: <strong>${escHtml(email)}</strong></div>
+            <div class="send-meta-row">Sent at: <strong>${now.toLocaleString()}</strong></div>
+        `;
+
+        /* Personalised success message */
+        document.getElementById("successMsg").innerHTML =
+            `Thanks for reaching out about <strong style="color:var(--accent)">${escHtml(selectedTopic)}</strong>, <strong style="color:var(--accent)">${escHtml(name)}</strong>. Samir will reply to <strong style="color:var(--accent)">${escHtml(email)}</strong> within 24–48 hours.`;
+
+        /* Log to localStorage */
+        try {
+            const log = JSON.parse(localStorage.getItem("bp_contact_log") || "[]");
+            log.push({ date: now.toISOString(), name, email, subject: subject || selectedTopic, topic: selectedTopic, priority });
+            localStorage.setItem("bp_contact_log", JSON.stringify(log.slice(-20)));
+        } catch(e) {}
+
+        /* Hide form, show success */
+        document.getElementById("contactFormBody").style.display = "none";
+        document.getElementById("topicGrid").style.display       = "none";
+        document.getElementById("formTitle").style.display       = "none";
+        document.getElementById("formSub").style.display         = "none";
+        document.getElementById("contactSent").style.display     = "block";
+    }, 900);
+}
+
+/* ── RESET FORM ── */
+function resetForm() {
+    /* Clear fields */
+    ["cName","cEmail","cSubject","cMessage"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    document.getElementById("cSubject").dataset.autofilled = "";
+    document.getElementById("charCount").textContent = "0 / 2000";
+
+    /* Reset topic */
+    document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("selected"));
+    document.querySelector(".topic-btn[data-topic='General']").classList.add("selected");
+    selectedTopic = "General";
+
+    /* Reset priority */
+    document.getElementById("pLow").checked = true;
+
+    /* Show form, hide success */
+    document.getElementById("contactSent").style.display     = "none";
+    document.getElementById("contactFormBody").style.display = "block";
+    document.getElementById("topicGrid").style.display       = "";
+    document.getElementById("formTitle").style.display       = "";
+    document.getElementById("formSub").style.display         = "";
+
+    /* Reset button */
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = false;
+    btn.innerHTML = "<span>✉</span> Send Message";
+
+    /* Focus first field */
+    document.getElementById("cName").focus();
+}
+
+/* ── FAQ ACCORDION ── */
+function toggleFaq(btn) {
+    const item   = btn.closest(".faq-item");
+    const isOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(i => {
+        i.classList.remove("open");
+        i.querySelector(".faq-q").setAttribute("aria-expanded","false");
+    });
+    if (!isOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded","true");
+    }
+}
+
+/* ── KEYBOARD FLOW ── */
+document.getElementById("cName").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); document.getElementById("cEmail").focus(); }
+});
+document.getElementById("cEmail").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); document.getElementById("cSubject").focus(); }
+});
+document.getElementById("cSubject").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); document.getElementById("cMessage").focus(); }
+});
+</script>
+</body>
+</html>

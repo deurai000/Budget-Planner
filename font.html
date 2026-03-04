@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Choose your preferred font for BudgetPlanner.">
+<title>Font — BudgetPlanner</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1117'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='%2322d3a5'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Raleway:wght@700;800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.font-page { max-width: 1200px; margin: 0 auto; padding: 48px 40px 110px; }
+.font-hero { text-align: center; margin-bottom: 48px; }
+.font-hero-badge {
+    display: inline-block;
+    background: rgba(34,211,165,0.1); border: 1px solid rgba(34,211,165,0.25);
+    color: var(--accent); font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 100px; margin-bottom: 14px;
+}
+.font-hero h2 { font-family: var(--font-head); font-size: 36px; font-weight: 800; margin-bottom: 10px; }
+.font-hero p  { color: var(--muted); font-size: 15px; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+.font-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; margin-bottom: 32px;
+}
+.fcard {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: var(--radius); padding: 28px 24px;
+    cursor: pointer; position: relative;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.fcard:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(34,211,165,.15); }
+.fcard.selected { border-color: var(--accent); background: rgba(34,211,165,.05); box-shadow: 0 0 0 4px rgba(34,211,165,.12); }
+.fcard-num { position: absolute; top: 16px; right: 18px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--border); }
+.fcard.selected .fcard-num { color: var(--accent); }
+.fcard-active { display: none; position: absolute; top: 14px; left: 18px; background: var(--accent); color: #0f1117; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+.fcard.selected .fcard-active { display: block; }
+
+.font-badges { display: inline-flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.fbadge { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+.fbadge.head { background: rgba(34,211,165,.08); border: 1px solid rgba(34,211,165,.2); color: var(--accent); }
+.fbadge.body { background: rgba(139,92,246,.08); border: 1px solid rgba(139,92,246,.2); color: #a78bfa; }
+
+.mock-header { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.mock-logo { font-size: 20px; color: var(--accent); }
+.mock-title { font-size: 18px; font-weight: 800; }
+.mock-title span { color: var(--accent); }
+.mock-nav { margin-left: auto; display: flex; gap: 14px; }
+.mock-nav-link { font-size: 11px; color: var(--muted); font-weight: 500; }
+.mock-nav-link.act { color: var(--accent); }
+.mock-boxes { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
+.mock-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+.mock-box-label { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.mock-box-val { font-size: 15px; font-weight: 700; }
+.mock-box-val.green  { color: #22d3a5; }
+.mock-box-val.orange { color: #f97316; }
+.mock-box-val.purple { color: #8b5cf6; }
+.mock-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+.mock-btn-demo { background: var(--accent); color: #0f1117; border: none; border-radius: 6px; padding: 7px 16px; font-size: 12px; font-weight: 700; cursor: default; display: inline-block; }
+.feel-tag { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.feel-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* Per-card font families for the mock preview */
+.f0 .mock-title,.f0 .mock-box-val,.f0 .mock-btn-demo { font-family: 'Syne', sans-serif; }
+.f0 .mock-nav-link,.f0 .mock-desc,.f0 .mock-box-label,.f0 .feel-tag { font-family: 'DM Sans', sans-serif; }
+.f1 .mock-title,.f1 .mock-box-val,.f1 .mock-btn-demo { font-family: 'Space Grotesk', sans-serif; }
+.f1 .mock-nav-link,.f1 .mock-desc,.f1 .mock-box-label,.f1 .feel-tag { font-family: 'Inter', sans-serif; }
+.f2 .mock-title,.f2 .mock-box-val,.f2 .mock-btn-demo { font-family: 'Raleway', sans-serif; }
+.f2 .mock-nav-link,.f2 .mock-desc,.f2 .mock-box-label,.f2 .feel-tag { font-family: 'Outfit', sans-serif; }
+.f3 .mock-title,.f3 .mock-box-val,.f3 .mock-btn-demo { font-family: 'Geist Mono', monospace; }
+.f3 .mock-nav-link,.f3 .mock-desc,.f3 .mock-box-label,.f3 .feel-tag { font-family: 'Geist', sans-serif; }
+.f4 .mock-title,.f4 .mock-box-val,.f4 .mock-btn-demo { font-family: 'Clash Display', sans-serif; }
+.f4 .mock-nav-link,.f4 .mock-desc,.f4 .mock-box-label,.f4 .feel-tag { font-family: 'Plus Jakarta Sans', sans-serif; }
+.f5 .mock-title,.f5 .mock-box-val,.f5 .mock-btn-demo { font-family: 'Quicksand', sans-serif; }
+.f5 .mock-nav-link,.f5 .mock-desc,.f5 .mock-box-label,.f5 .feel-tag { font-family: 'Nunito', sans-serif; }
+
+/* Sticky apply bar */
+.apply-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 16px 40px; display: flex; align-items: center;
+    justify-content: space-between; gap: 20px;
+    z-index: 200; box-shadow: 0 -8px 32px rgba(0,0,0,.3);
+}
+.apply-bar-label { font-size: 13px; color: var(--muted); }
+.apply-bar-label strong { color: var(--text); font-weight: 600; }
+.apply-bar-actions { display: flex; gap: 10px; align-items: center; }
+#applyBtn {
+    background: var(--accent); color: #0f1117; border: none;
+    border-radius: var(--radius-sm); padding: 10px 28px;
+    font-size: 14px; font-weight: 700; font-family: var(--font-body);
+    cursor: pointer; opacity: .35; pointer-events: none; transition: opacity .2s, transform .2s;
+}
+#applyBtn.ready { opacity: 1; pointer-events: all; }
+#applyBtn.ready:hover { background: #1bbf94; transform: translateY(-1px); }
+#backBtn {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 20px; border-radius: var(--radius-sm); font-size: 13px;
+    font-family: var(--font-body); cursor: pointer; transition: all .2s;
+}
+#backBtn:hover { border-color: var(--text); color: var(--text); }
+.apply-success {
+    display: none; background: rgba(34,211,165,.12); border: 1px solid rgba(34,211,165,.3);
+    color: var(--accent); font-size: 13px; font-weight: 600;
+    padding: 10px 18px; border-radius: var(--radius-sm);
+}
+@media (max-width: 700px) {
+    .font-grid { grid-template-columns: 1fr; }
+    .font-page { padding: 32px 16px 110px; }
+    .apply-bar { padding: 14px 16px; flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="publicHeader">
+    <div class="header-inner">
+        <div class="header-left">
+            <span class="logo-icon">◈</span>
+            <div><h1>Budget<span>Planner</span></h1></div>
+        </div>
+        <div class="header-right">
+            <nav class="header-nav">
+                <button class="nav-link" onclick="window.location.href='index.html'">Home</button>
+                <button class="nav-link" onclick="window.location.href='about.html'">About</button>
+                <button class="nav-link" onclick="window.location.href='contact.html'">Contact</button>
+                <button class="nav-link active">Font</button>
+            </nav>
+            <button class="btn-icon-hdr" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">☀</button>
+        </div>
+    </div>
+</header>
+
+<div class="font-page">
+    <div class="font-hero">
+        <div class="font-hero-badge">◈ Appearance</div>
+        <h2>Choose Your Font</h2>
+        <p>Pick a font pair for the whole app. Each card is a live preview of how BudgetPlanner looks with that font. Click a card, then hit <strong style="color:var(--accent)">Apply</strong>.</p>
+    </div>
+
+    <div class="font-grid">
+
+        <!-- 0: Default -->
+        <div class="fcard f0" data-font="0" onclick="pickFont(this,0)">
+            <div class="fcard-active">✓ Active</div>
+            <div class="fcard-num">Default</div>
+            <div class="font-badges">
+                <span class="fbadge head">Syne — Headings</span>
+                <span class="fbadge body">DM Sans — Body</span>
+            </div>
+            <div class="mock-header">
+                <span class="mock-logo">◈</span>
+                <span class="mock-title">Budget<span>Planner</span></span>
+                <div class="mock-nav"><span class="mock-nav-link act">Home</span><span class="mock-nav-link">About</span><span class="mock-nav-link">Contact</span></div>
+            </div>
+            <div class="mock-boxes">
+                <div class="mock-box"><div class="mock-box-label">Income</div><div class="mock-box-val green">₩2,400,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Expenses</div><div class="mock-box-val orange">₩980,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Savings</div><div class="mock-box-val purple">₩420,000</div></div>
+            </div>
+            <div class="mock-desc">Track income, expenses, bills, savings and debt. Fast, private, runs entirely in your browser.</div>
+            <span class="mock-btn-demo">+ Add Item</span>
+            <div class="feel-tag"><span class="feel-dot"></span>Clean · Current · The original BudgetPlanner look</div>
+        </div>
+
+        <!-- 1: Space Grotesk + Inter -->
+        <div class="fcard f1" data-font="1" onclick="pickFont(this,1)">
+            <div class="fcard-active">✓ Active</div>
+            <div class="fcard-num">01</div>
+            <div class="font-badges">
+                <span class="fbadge head">Space Grotesk — Headings</span>
+                <span class="fbadge body">Inter — Body</span>
+            </div>
+            <div class="mock-header">
+                <span class="mock-logo">◈</span>
+                <span class="mock-title">Budget<span>Planner</span></span>
+                <div class="mock-nav"><span class="mock-nav-link act">Home</span><span class="mock-nav-link">About</span><span class="mock-nav-link">Contact</span></div>
+            </div>
+            <div class="mock-boxes">
+                <div class="mock-box"><div class="mock-box-label">Income</div><div class="mock-box-val green">₩2,400,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Expenses</div><div class="mock-box-val orange">₩980,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Savings</div><div class="mock-box-val purple">₩420,000</div></div>
+            </div>
+            <div class="mock-desc">Track income, expenses, bills, savings and debt. Fast, private, runs entirely in your browser.</div>
+            <span class="mock-btn-demo">+ Add Item</span>
+            <div class="feel-tag"><span class="feel-dot"></span>Sharp · Modern · Used by Vercel, Linear, Notion</div>
+        </div>
+
+        <!-- 2: Raleway + Outfit -->
+        <div class="fcard f2" data-font="2" onclick="pickFont(this,2)">
+            <div class="fcard-active">✓ Active</div>
+            <div class="fcard-num">02</div>
+            <div class="font-badges">
+                <span class="fbadge head">Raleway — Headings</span>
+                <span class="fbadge body">Outfit — Body</span>
+            </div>
+            <div class="mock-header">
+                <span class="mock-logo">◈</span>
+                <span class="mock-title">Budget<span>Planner</span></span>
+                <div class="mock-nav"><span class="mock-nav-link act">Home</span><span class="mock-nav-link">About</span><span class="mock-nav-link">Contact</span></div>
+            </div>
+            <div class="mock-boxes">
+                <div class="mock-box"><div class="mock-box-label">Income</div><div class="mock-box-val green">₩2,400,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Expenses</div><div class="mock-box-val orange">₩980,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Savings</div><div class="mock-box-val purple">₩420,000</div></div>
+            </div>
+            <div class="mock-desc">Track income, expenses, bills, savings and debt. Fast, private, runs entirely in your browser.</div>
+            <span class="mock-btn-demo">+ Add Item</span>
+            <div class="feel-tag"><span class="feel-dot"></span>Rounded · Friendly · Warm and very readable</div>
+        </div>
+
+        <!-- 3: Geist Mono + Geist -->
+        <div class="fcard f3" data-font="3" onclick="pickFont(this,3)">
+            <div class="fcard-active">✓ Active</div>
+            <div class="fcard-num">03</div>
+            <div class="font-badges">
+                <span class="fbadge head">Geist Mono — Headings</span>
+                <span class="fbadge body">Geist — Body</span>
+            </div>
+            <div class="mock-header">
+                <span class="mock-logo">◈</span>
+                <span class="mock-title">Budget<span>Planner</span></span>
+                <div class="mock-nav"><span class="mock-nav-link act">Home</span><span class="mock-nav-link">About</span><span class="mock-nav-link">Contact</span></div>
+            </div>
+            <div class="mock-boxes">
+                <div class="mock-box"><div class="mock-box-label">Income</div><div class="mock-box-val green">₩2,400,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Expenses</div><div class="mock-box-val orange">₩980,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Savings</div><div class="mock-box-val purple">₩420,000</div></div>
+            </div>
+            <div class="mock-desc">Track income, expenses, bills, savings and debt. Fast, private, runs entirely in your browser.</div>
+            <span class="mock-btn-demo">+ Add Item</span>
+            <div class="feel-tag"><span class="feel-dot"></span>Minimal · Developer · Monospaced numbers look crisp</div>
+        </div>
+
+        <!-- 4: Clash Display + Plus Jakarta Sans -->
+        <div class="fcard f4" data-font="4" onclick="pickFont(this,4)">
+            <div class="fcard-active">✓ Active</div>
+            <div class="fcard-num">04</div>
+            <div class="font-badges">
+                <span class="fbadge head">Clash Display — Headings</span>
+                <span class="fbadge body">Plus Jakarta Sans — Body</span>
+            </div>
+            <div class="mock-header">
+                <span class="mock-logo">◈</span>
+                <span class="mock-title">Budget<span>Planner</span></span>
+                <div class="mock-nav"><span class="mock-nav-link act">Home</span><span class="mock-nav-link">About</span><span class="mock-nav-link">Contact</span></div>
+            </div>
+            <div class="mock-boxes">
+                <div class="mock-box"><div class="mock-box-label">Income</div><div class="mock-box-val green">₩2,400,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Expenses</div><div class="mock-box-val orange">₩980,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Savings</div><div class="mock-box-val purple">₩420,000</div></div>
+            </div>
+            <div class="mock-desc">Track income, expenses, bills, savings and debt. Fast, private, runs entirely in your browser.</div>
+            <span class="mock-btn-demo">+ Add Item</span>
+            <div class="feel-tag"><span class="feel-dot"></span>Bold · Premium · High-end fintech / editorial feel</div>
+        </div>
+
+        <!-- 5: Quicksand + Nunito -->
+        <div class="fcard f5" data-font="5" onclick="pickFont(this,5)">
+            <div class="fcard-active">✓ Active</div>
+            <div class="fcard-num">05</div>
+            <div class="font-badges">
+                <span class="fbadge head">Quicksand — Headings</span>
+                <span class="fbadge body">Nunito — Body</span>
+            </div>
+            <div class="mock-header">
+                <span class="mock-logo">◈</span>
+                <span class="mock-title">Budget<span>Planner</span></span>
+                <div class="mock-nav"><span class="mock-nav-link act">Home</span><span class="mock-nav-link">About</span><span class="mock-nav-link">Contact</span></div>
+            </div>
+            <div class="mock-boxes">
+                <div class="mock-box"><div class="mock-box-label">Income</div><div class="mock-box-val green">₩2,400,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Expenses</div><div class="mock-box-val orange">₩980,000</div></div>
+                <div class="mock-box"><div class="mock-box-label">Savings</div><div class="mock-box-val purple">₩420,000</div></div>
+            </div>
+            <div class="mock-desc">Track income, expenses, bills, savings and debt. Fast, private, runs entirely in your browser.</div>
+            <span class="mock-btn-demo">+ Add Item</span>
+            <div class="feel-tag"><span class="feel-dot"></span>Soft · Calm · Easiest on the eyes for long sessions</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- STICKY APPLY BAR -->
+<div class="apply-bar">
+    <div class="apply-bar-label">Selected: <strong id="selectedName">None — click a card above</strong></div>
+    <div class="apply-bar-actions">
+        <div class="apply-success" id="applySuccess">✓ Font applied! Redirecting…</div>
+        <button id="backBtn" onclick="window.location.href='index.html'">← Back to App</button>
+        <button id="applyBtn" disabled>Apply This Font →</button>
+    </div>
+</div>
+
+<script>
+// ── Theme ──
+const theme = localStorage.getItem("bp_theme") || "dark";
+if (theme === "light") document.body.classList.add("light-mode");
+const tb = document.getElementById("themeToggle");
+if (tb) tb.textContent = theme === "dark" ? "☀" : "☾";
+function toggleTheme() {
+    const cur = localStorage.getItem("bp_theme") || "dark";
+    const next = cur === "dark" ? "light" : "dark";
+    localStorage.setItem("bp_theme", next);
+    document.body.classList.toggle("light-mode", next === "light");
+    document.getElementById("themeToggle").textContent = next === "dark" ? "☀" : "☾";
+}
+
+// ── Font data ──
+const FONT_NAMES = {
+    0: 'Default — DM Sans + Syne',
+    1: 'Option 01 — Space Grotesk + Inter',
+    2: 'Option 02 — Raleway + Outfit',
+    3: 'Option 03 — Geist Mono + Geist',
+    4: 'Option 04 — Clash Display + Plus Jakarta Sans',
+    5: 'Option 05 — Quicksand + Nunito',
+};
+const FONTS = [
+    { head:"'Syne', sans-serif",             body:"'DM Sans', sans-serif" },
+    { head:"'Space Grotesk', sans-serif",    body:"'Inter', sans-serif" },
+    { head:"'Raleway', sans-serif",          body:"'Outfit', sans-serif" },
+    { head:"'Geist Mono', monospace",        body:"'Geist', sans-serif" },
+    { head:"'Clash Display', sans-serif",    body:"'Plus Jakarta Sans', sans-serif" },
+    { head:"'Quicksand', sans-serif",        body:"'Nunito', sans-serif" },
+];
+
+// ── Apply saved font to THIS page on load ──
+const savedFont = parseInt(localStorage.getItem("bp_font") || "0");
+const sf = FONTS[savedFont];
+document.documentElement.style.setProperty("--font-head", sf.head);
+document.documentElement.style.setProperty("--font-body", sf.body);
+document.body.style.fontFamily = sf.body;
+
+// Mark currently active card
+let chosen = null;
+const savedCard = document.querySelector(`.fcard[data-font="${savedFont}"]`);
+if (savedCard) {
+    savedCard.classList.add("selected");
+    document.getElementById("selectedName").textContent = FONT_NAMES[savedFont] + " (current)";
+}
+
+// ── Pick a font card ──
+function pickFont(card, idx) {
+    document.querySelectorAll(".fcard").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    chosen = idx;
+    document.getElementById("selectedName").textContent = FONT_NAMES[idx];
+    const btn = document.getElementById("applyBtn");
+    btn.classList.add("ready");
+    btn.removeAttribute("disabled");
+}
+
+// ── Apply and redirect ──
+document.getElementById("applyBtn").addEventListener("click", () => {
+    if (chosen === null) return;
+    localStorage.setItem("bp_font", String(chosen));
+    document.getElementById("applySuccess").style.display = "block";
+    document.getElementById("applyBtn").style.display = "none";
+    setTimeout(() => { window.location.href = "index.html"; }, 1200);
+});
+</script>
+</body>
+</html>
