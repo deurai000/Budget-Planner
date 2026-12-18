@@ -218,7 +218,16 @@ function toggleLanguage() {
 // ════════════════════════════════════════════
 //  AUTH
 // ════════════════════════════════════════════
-async function hashPassword(pass) {
+async function hashPassword(pass, salt = crypto.randomUUID()) {
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", encoder.encode(pass), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({
+        name: "PBKDF2", hash: "SHA-256", salt: encoder.encode(salt), iterations: 600000
+    }, key, 256);
+    return "v2:" + salt + ":" + btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+
+async function legacyDigest(pass) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass));
     return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
@@ -247,10 +256,13 @@ async function login() {
     if (!pass)        { showAuthErr(err,t("errNoPass")); return; }
     const users=getUsers();
     if (!users[user]) { loginAttempts++; checkLock(err); showAuthErr(err,t("errUserNotFound")); return; }
-    const hashed=await hashPassword(pass);
-    const match=users[user]===hashed||users[user]===pass;
+    const stored = users[user];
+    const legacy = typeof stored === "string" && /^[a-f0-9]{64}$/.test(stored);
+    const match = legacy ? stored === await legacyDigest(pass)
+        : typeof stored === "string" && stored.startsWith("v2:") &&
+          stored === await hashPassword(pass, stored.split(":")[1]);
     if (!match) { loginAttempts++; checkLock(err); showAuthErr(err,t("errWrongPass")); return; }
-    if (users[user]===pass) { users[user]=hashed; saveUsers(users); }
+    if (legacy) { users[user] = await hashPassword(pass); saveUsers(users); }
     loginAttempts=0; lockUntil=0;
     localStorage.removeItem("bp_login_attempts");
     localStorage.removeItem("bp_lock_until");
@@ -317,7 +329,7 @@ document.addEventListener("mousemove",resetSessionTimer);
 document.addEventListener("keypress",resetSessionTimer);
 
 function showApp(user) {
-    document.getElementById("welcomeMsg").innerHTML=`${t("welcome")}, <span>${user}</span>`;
+    document.getElementById("welcomeMsg").innerHTML=`${t("welcome")}, <span>${esc(user)}</span>`;
     document.getElementById("welcomeMsg").style.display="inline";
     document.getElementById("btnLogout").style.display="inline-flex";
     const locale=currentLang==="ko"?"ko-KR":"en-US";
@@ -399,9 +411,27 @@ function showToast(msg,type="success") {
 // ════════════════════════════════════════════
 //  EXPORT / IMPORT
 // ════════════════════════════════════════════
+function csvName(value) {
+    const name = String(value).replace(/[\r\n]/g, " ");
+    const prefix = /^\s*[=+@-]/.test(name) ? "'" : "";
+    return '"' + prefix + name.replace(/"/g, '""') + '"';
+}
+
+function validateTransaction({id, name, amount, category, date, recurring = false}) {
+    if (typeof id !== "string" || !/^[a-zA-Z0-9_-]{1,80}$/.test(id) || id in Object.prototype ||
+        typeof name !== "string" || !name.trim() || name.length > 500 ||
+        !Number.isFinite(amount) || amount <= 0 ||
+        !["Income","Expenses","Bills","Savings","Debt"].includes(category) ||
+        typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        new Date(date).toISOString().slice(0,10) !== date || typeof recurring !== "boolean") {
+        throw new Error("Invalid transaction");
+    }
+    return {id, name, amount, category, date, recurring};
+}
+
 function exportCSV() {
     if (!data.length) { showToast("No data to export.","error"); return; }
-    const rows=data.map(i=>[`"${i.name.replace(/"/g,'""')}"`,i.amount,i.category,i.date].join(","));
+    const rows=data.map(i=>[csvName(i.name),i.amount,i.category,i.date].join(","));
     downloadFile(["Name,Amount,Category,Date",...rows].join("\n"),"budget-export.csv","text/csv");
     showToast(t("toastExported"));
 }
@@ -428,15 +458,22 @@ function importData() {
                     imported=JSON.parse(ev.target.result);
                 } else {
                     imported=ev.target.result.trim().split("\n").slice(1).map(line=>{
-                        const [name,amount,category,date]=line.split(",");
+                        const fields=line.split(",");
+                        const [amount,category,date]=fields.splice(-3);
+                        const name=fields.join(",");
                         return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),
                                 name:name.replace(/^"|"$/g,"").replace(/""/g,'"'),
-                                amount:parseFloat(amount),category:category.trim(),date:date.trim()};
+                                amount:Number(amount),category:category.trim(),date:date.trim()};
                     });
                 }
                 if (!Array.isArray(imported)) throw new Error();
                 const ids=new Set(data.map(i=>i.id));
-                imported.forEach(i=>{ if(!ids.has(i.id)) data.push(i); });
+                const rows = imported.map(validateTransaction);
+                for (const row of rows) {
+                    if (ids.has(row.id)) continue;
+                    ids.add(row.id);
+                    data.push(row);
+                }
                 save(); render(); showToast(t("toastImported"));
             } catch(err) { showToast("Import failed: invalid file.","error"); }
         };
@@ -458,7 +495,7 @@ function addItem() {
     const errEl=document.getElementById("formErr");
     errEl.style.display="none";
     if (!name) { showErr(errEl,t("errEnterName")); return; }
-    if (isNaN(amount)||amount<=0) { showErr(errEl,t("errValidAmount")); return; }
+    if (!Number.isFinite(amount)||amount<=0) { showErr(errEl,t("errValidAmount")); return; }
     const dup=data.find(i=>i.name.toLowerCase()===name.toLowerCase()&&i.category===category&&i.date.slice(0,7)===date.slice(0,7));
     if (dup) { showErr(errEl,`"${name}" ${t("errDuplicate")} ${category} ${t("errThisMonth")}`); return; }
     data.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,amount,category,date,recurring});
@@ -492,7 +529,7 @@ function saveEdit() {
     const errEl=document.getElementById("editErr");
     errEl.style.display="none";
     if (!name) { showErr(errEl,t("errNameEmpty")); return; }
-    if (isNaN(amount)||amount<=0) { showErr(errEl,t("errValidAmount2")); return; }
+    if (!Number.isFinite(amount)||amount<=0) { showErr(errEl,t("errValidAmount2")); return; }
     const idx=data.findIndex(i=>String(i.id)===String(editingId));
     if (idx!==-1) { data[idx]={...data[idx],name,amount,category,date}; save(); render(); }
     closeEdit(); showToast(t("toastSaved"));
@@ -522,7 +559,7 @@ function renderPayDebtHistory(id,original) {
             <span class="pay-hist-date">${fmtDate(p.date)}</span>
             <span class="pay-hist-amt">${currentCurrency}${fmt(p.amount)}</span>
             <span class="pay-hist-note">${esc(p.note||"")}</span>
-            <button class="btn-del pay-hist-del" onclick="deletePayment('${id}','${p.id}')">✕</button>
+            <button class="btn-del pay-hist-del" data-debt="${esc(id)}" data-payment="${esc(p.id)}" onclick="deletePayment(this.dataset.debt,this.dataset.payment)">✕</button>
         </div>`).join("");
 }
 function savePayDebt() {
@@ -530,7 +567,7 @@ function savePayDebt() {
     const date=document.getElementById("payDebtDate").value||today();
     const note=document.getElementById("payDebtNote").value.trim();
     const errEl=document.getElementById("payDebtErr"); errEl.style.display="none";
-    if (isNaN(amount)||amount<=0) { showErr(errEl,"Enter a valid payment amount."); return; }
+    if (!Number.isFinite(amount)||amount<=0) { showErr(errEl,"Enter a valid payment amount."); return; }
     const item=data.find(i=>String(i.id)===String(payDebtTargetId)); if (!item) return;
     const paid=(debtPayments[payDebtTargetId]||[]).reduce((s,p)=>s+p.amount,0);
     const remaining=Math.max(0,item.amount-paid);
@@ -625,9 +662,9 @@ function render() {
                     </td>
                     <td class="td-date">${fmtDate(item.date)}</td>
                     <td class="td-act">
-                        ${!isFullyPaid?`<button class="btn-pay" data-id="${item.id}" title="Log a payment">💳</button>`:""}
-                        <button class="btn-edit" data-id="${item.id}">✎</button>
-                        <button class="btn-del"  data-id="${item.id}">✕</button>
+                        ${!isFullyPaid?`<button class="btn-pay" data-id="${esc(item.id)}" title="Log a payment">💳</button>`:""}
+                        <button class="btn-edit" data-id="${esc(item.id)}">✎</button>
+                        <button class="btn-del"  data-id="${esc(item.id)}">✕</button>
                     </td>`;
             } else {
                 tr.innerHTML=`
@@ -635,8 +672,8 @@ function render() {
                     <td class="td-amt">${currentCurrency}${fmt(item.amount)}</td>
                     <td class="td-date">${fmtDate(item.date)}</td>
                     <td class="td-act">
-                        <button class="btn-edit" data-id="${item.id}">✎</button>
-                        <button class="btn-del"  data-id="${item.id}">✕</button>
+                        <button class="btn-edit" data-id="${esc(item.id)}">✎</button>
+                        <button class="btn-del"  data-id="${esc(item.id)}">✕</button>
                     </td>`;
             }
             tbody.appendChild(tr);
@@ -663,7 +700,8 @@ function render() {
     document.getElementById("savingsCount").textContent=cnt(counts.Savings);
     document.getElementById("debtCount").textContent=cnt(counts.Debt);
 
-    const left=totals.Income-(totals.Expenses+totals.Bills+totals.Savings);
+    const debtPaid = totals.Debt - debtRemaining;
+    const left=totals.Income-(totals.Expenses+totals.Bills+totals.Savings+debtPaid);
     document.getElementById("amountLeft").textContent=fmt(Math.abs(left));
     const box=document.getElementById("leftBox");
     if (left<0) { box.className="box b-left neg"; document.getElementById("leftIcon").textContent="✕"; document.getElementById("leftLabel").textContent=t("overBudget"); }
@@ -681,17 +719,17 @@ function render() {
         } else { ind.style.display="none"; }
     });
 
-    renderBars(totals); renderDonut(totals); renderComparison(); renderInsights(totals);
+    renderBars(totals, debtPaid); renderDonut(totals); renderComparison(); renderInsights(totals);
 }
 
 // ════════════════════════════════════════════
 //  CHARTS
 // ════════════════════════════════════════════
-function renderBars(totals) {
+function renderBars(totals, debtPaid) {
     const colors={Income:"#22d3a5",Expenses:"#f97316",Bills:"#8b5cf6",Savings:"#3b82f6",Debt:"#ef4444"};
     const catKeys=["income","expenses","bills","savings","debt"];
     const cats=["Income","Expenses","Bills","Savings","Debt"];
-    const outgoings=totals.Expenses+totals.Bills+totals.Savings+totals.Debt;
+    const outgoings=totals.Expenses+totals.Bills+totals.Savings+debtPaid;
     const remaining=Math.max(totals.Income-outgoings,0);
     const overBudget=outgoings>totals.Income&&totals.Income>0;
     const base=Math.max(totals.Income,outgoings,1);

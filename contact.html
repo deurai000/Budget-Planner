@@ -348,7 +348,7 @@
                         <div class="cinfo-icon" aria-hidden="true">🐙</div>
                         <div>
                             <div class="cinfo-label">GitHub</div>
-                            <div class="cinfo-val"><a href="https://github.com/samirrai" target="_blank" rel="noopener noreferrer">github.com/samirrai</a></div>
+                            <div class="cinfo-val"><a href="https://github.com/deurai000" target="_blank" rel="noopener noreferrer">github.com/deurai000</a></div>
                         </div>
                     </div>
                     <div class="cinfo-item">
@@ -381,7 +381,7 @@
                 <div class="quicklink-grid">
                     <a class="quicklink-btn" href="index.html"><span class="ql-icon">🏠</span>Go to App</a>
                     <a class="quicklink-btn" href="about.html"><span class="ql-icon">👤</span>About Me</a>
-                    <a class="quicklink-btn" href="https://github.com/samirrai" target="_blank" rel="noopener"><span class="ql-icon">🐙</span>GitHub</a>
+                    <a class="quicklink-btn" href="https://github.com/deurai000" target="_blank" rel="noopener"><span class="ql-icon">🐙</span>GitHub</a>
                     <a class="quicklink-btn" href="https://linkedin.com/in/samirrai" target="_blank" rel="noopener"><span class="ql-icon">💼</span>LinkedIn</a>
                 </div>
             </div>
@@ -458,7 +458,7 @@
 
                     <div class="send-row">
                         <button class="btn-send" id="sendBtn" onclick="sendContact()">
-                            <span aria-hidden="true">✉</span> Send Message
+                            <span aria-hidden="true">✉</span> Preview message (demo)
                         </button>
                         <p class="send-note">No data is transmitted to any server.<br>Your reply will arrive at the email you provide.</p>
                     </div>
@@ -467,7 +467,7 @@
                 <!-- Success State -->
                 <div class="send-success" id="contactSent" role="status" aria-live="polite">
                     <div class="send-success-check" aria-hidden="true">✓</div>
-                    <h4>Message Sent!</h4>
+                    <h4>Message preview</h4>
                     <p id="successMsg">Thanks for reaching out. Samir will reply within 24–48 hours.</p>
                     <div class="send-meta" id="sendMeta"></div>
                     <button class="btn-add" onclick="resetForm()" style="display:inline-block;width:auto;padding:10px 24px">← Send Another Message</button>
@@ -659,7 +659,7 @@ function sendContact() {
     /* Loading state */
     const btn = document.getElementById("sendBtn");
     btn.disabled = true;
-    btn.innerHTML = "<span>⏳</span> Sending…";
+    btn.innerHTML = "<span>⏳</span> Preparing preview…";
 
     /* Simulate async send */
     setTimeout(() => {
@@ -670,19 +670,10 @@ function sendContact() {
             <div class="send-meta-row">Topic: <strong>${escHtml(selectedTopic)}</strong></div>
             <div class="send-meta-row">Priority: <strong>${escHtml(priority)}</strong></div>
             <div class="send-meta-row">Reply to: <strong>${escHtml(email)}</strong></div>
-            <div class="send-meta-row">Sent at: <strong>${now.toLocaleString()}</strong></div>
+            <div class="send-meta-row">Previewed at: <strong>${now.toLocaleString()}</strong></div>
         `;
 
-        /* Personalised success message */
-        document.getElementById("successMsg").innerHTML =
-            `Thanks for reaching out about <strong style="color:var(--accent)">${escHtml(selectedTopic)}</strong>, <strong style="color:var(--accent)">${escHtml(name)}</strong>. Samir will reply to <strong style="color:var(--accent)">${escHtml(email)}</strong> within 24–48 hours.`;
-
-        /* Log to localStorage */
-        try {
-            const log = JSON.parse(localStorage.getItem("bp_contact_log") || "[]");
-            log.push({ date: now.toISOString(), name, email, subject: subject || selectedTopic, topic: selectedTopic, priority });
-            localStorage.setItem("bp_contact_log", JSON.stringify(log.slice(-20)));
-        } catch(e) {}
+        document.getElementById("successMsg").textContent = "Demo only. No message was sent or saved.";
 
         /* Hide form, show success */
         document.getElementById("contactFormBody").style.display = "none";
@@ -721,7 +712,7 @@ function resetForm() {
     /* Reset button */
     const btn = document.getElementById("sendBtn");
     btn.disabled = false;
-    btn.innerHTML = "<span>✉</span> Send Message";
+    btn.innerHTML = "<span>✉</span> Preview message (demo)";
 
     /* Focus first field */
     document.getElementById("cName").focus();

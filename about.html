@@ -187,7 +187,7 @@
         <tr><td>Category</td><td>Detail</td></tr>
         <tr><td>Language</td><td>Vanilla HTML5 · CSS3 · JavaScript (ES2021+)</td></tr>
         <tr><td>Storage</td><td>Browser localStorage (5MB limit) with 80% usage warning</td></tr>
-        <tr><td>Auth</td><td>Multi-user · SHA-256 hashed passwords · persistent lockout via Web Crypto API</td></tr>
+        <tr><td>Auth</td><td>Multi-user · salted PBKDF2-SHA256 hashed passwords · persistent lockout via Web Crypto API</td></tr>
         <tr><td>Languages</td><td>English · 한국어 (Korean)</td></tr>
         <tr><td>Dependencies</td><td>Zero — no frameworks, no npm, no backend</td></tr>
         <tr><td>Files</td><td>index.html · about.html · contact.html · font.html · style.css · script.js</td></tr>
@@ -216,7 +216,7 @@
             </tr>
             <tr>
                 <td>02</td>
-                <td class="pro-cell"><span class="pro-icon">✔</span>SHA-256 password hashing via the Web Crypto API means passwords are never stored in plain text — a significant security improvement over a naive implementation.</td>
+                <td class="pro-cell"><span class="pro-icon">✔</span>salted PBKDF2-SHA256 password hashing via the Web Crypto API means passwords are never stored in plain text — a significant security improvement over a naive implementation.</td>
                 <td class="con-cell"><span class="con-icon">✘</span>The hash is still stored in localStorage which is readable by any JavaScript on the page. A real app would use server-side hashed + salted storage for true security.</td>
             </tr>
             <tr>
@@ -300,7 +300,7 @@
             <div class="summary-item" data-icon="⚡">Zero sign-up friction — create an account in seconds, no email required.</div>
 
             <div class="summary-sub">Security</div>
-            <div class="summary-item" data-icon="🔑">SHA-256 password hashing using the browser's built-in Web Crypto API.</div>
+            <div class="summary-item" data-icon="🔑">salted PBKDF2-SHA256 password hashing using the browser's built-in Web Crypto API.</div>
             <div class="summary-item" data-icon="🛡">Login lockout after 5 failed attempts — now persists across page refreshes via localStorage.</div>
             <div class="summary-item" data-icon="⏱">Session auto-timeout after 30 minutes of inactivity.</div>
             <div class="summary-item" data-icon="👤">Full data isolation between accounts stored on the same browser.</div>
